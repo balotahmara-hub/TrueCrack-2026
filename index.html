@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>TrueCrack 2026</title>
+    <!-- Bootstrap 5 + Tailwind + Fonts + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <!-- zip.js + 7zip-wasm -->
+    <script src="https://unpkg.com/@zip.js/zip.js@2.7.45/dist/zip.min.js"></script>
+    <script type="importmap">
+        {
+            "imports": {
+                "7zip-wasm": "https://cdn.skypack.dev/7zip-wasm"
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.min.js"></script>
+    <style>
+        :root { --glass: rgba(0, 0, 0, 0.7); --neon: 0 0 12px #ff44ee, 0 0 6px #00ffff; }
+        body { background: radial-gradient(circle at 20% 30%, #0a0c1f, #000000); font-family: 'Inter', 'Tajawal', sans-serif; }
+        .glass-card { background: var(--glass); backdrop-filter: blur(14px); border-radius: 2rem; border: 1px solid rgba(255,255,255,0.2); transition: 0.2s; }
+        .glass-card:hover { transform: translateY(-5px); box-shadow: var(--neon); border-color: #ff44ee; }
+        .btn-crack { background: linear-gradient(125deg, #ff00cc, #3333ff); border: none; border-radius: 60px; font-weight: bold; transition: 0.2s; }
+        .btn-crack:hover { transform: scale(1.02); box-shadow: 0 0 18px #ff00cc; }
+        .progress-bar-custom { background: linear-gradient(45deg, #ff44cc, #44ffcc); background-size: 200%; animation: wave 0.8s infinite; }
+        @keyframes wave { 0% { background-position: 0%; } 100% { background-position: 200%; } }
+        .log-success { background: linear-gradient(90deg, #00ffcc, #44ff88); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .blink-text { animation: blink 0.9s infinite; }
+        @keyframes blink { 0% { opacity: 0.6; } 100% { opacity: 1; text-shadow: 0 0 10px cyan; } }
+        
+        /* ========== أزرار التواصل الاجتماعي الخيالية ========== */
+        .social-nexus {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 12px 28px;
+            border-radius: 80px;
+            font-weight: 800;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            overflow: hidden;
+            backdrop-filter: blur(12px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            z-index: 1;
+        }
+        
+        /* تدرج متحرك لأزرار إنستغرام وواتساب وتيك توك وتليغرام */
+        .social-nexus::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: inherit;
+            background: linear-gradient(115deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.2) 100%);
+            transform: translateX(-100%);
+            transition: transform 0.7s ease;
+            z-index: -1;
+        }
+        
+        .social-nexus:hover::before {
+            transform: translateX(0%);
+        }
+        
+        /* أيقونات متحركة */
+        .social-nexus i {
+            font-size: 1.8rem;
+            transition: transform 0.3s ease, filter 0.2s;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+        
+        .social-nexus:hover i {
+            transform: scale(1.2) rotate(5deg);
+            filter: drop-shadow(0 0 8px currentColor);
+        }
+        
+        .social-nexus span {
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            transition: transform 0.2s;
+        }
+        
+        /* تأثير النبض الخفيف عند المرور */
+        .social-nexus:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.6);
+        }
+        
+        /* تأثير خاص بكل زر - تدرجات لونية خيالية */
+        .btn-instagram {
+            background: linear-gradient(135deg, #feda77, #d62976, #962fbf, #4f5bd5);
+            background-size: 200% 200%;
+            animation: gradientFlow 5s ease infinite;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E, #075E54);
+            background-size: 200% 200%;
+            animation: gradientFlow 4s ease infinite;
+            color: white;
+        }
+        
+        .btn-tiktok {
+            background: linear-gradient(135deg, #000000, #25F4EE, #FE2C55, #000000);
+            background-size: 300% 300%;
+            animation: gradientFlow 6s ease infinite;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+        
+        .btn-telegram {
+            background: linear-gradient(135deg, #0088cc, #2aabee, #0077b5);
+            background-size: 200% 200%;
+            animation: gradientFlow 5s ease infinite;
+            color: white;
+        }
+        
+        /* حركة تدفق التدرج */
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* رقاقة متحركة (جسيمات حول الزر عند hover) */
+        .social-nexus::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 80px;
+            background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.4), transparent 80%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+        }
+        
+        .social-nexus:hover::after {
+            opacity: 1;
+        }
+        
+        /* إضافة تأثير وميض حول الزر */
+        @keyframes glowPulse {
+            0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255,255,255,0); }
+            100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+        }
+        
+        .social-nexus:active {
+            transform: scale(0.97);
+            transition: 0.05s;
+        }
+        
+        /* حاوية الأزرار تضيف حركة طفو بسيطة */
+        .marvel-social-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0 1.5rem;
+            animation: fadeInUp 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* إضافات جمالية: خط عريض عربي + ظل نص ثلاثي الأبعاد */
+        .social-nexus span {
+            font-family: 'Tajawal', 'Inter', sans-serif;
+            font-weight: 800;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        /* تأثير إضافي: حدود متوهجة عند hover */
+        .btn-instagram:hover {
+            box-shadow: 0 0 20px #d62976, 0 10px 25px -5px black;
+        }
+        .btn-whatsapp:hover {
+            box-shadow: 0 0 20px #25D366, 0 10px 25px -5px black;
+        }
+        .btn-tiktok:hover {
+            box-shadow: 0 0 25px #25F4EE, 0 0 10px #FE2C55, 0 10px 25px -5px black;
+        }
+        .btn-telegram:hover {
+            box-shadow: 0 0 20px #2aabee, 0 10px 25px -5px black;
+        }
+        
+        /* تحسين اللمسات للموبايل */
+        @media (max-width: 640px) {
+            .social-nexus {
+                padding: 8px 20px;
+                gap: 8px;
+            }
+            .social-nexus i {
+                font-size: 1.4rem;
+            }
+            .social-nexus span {
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* تأثير دوران للأيقونات بشكل خفيف مستمر */
+        .social-nexus i {
+            animation: iconFloat 3s infinite ease-in-out;
+        }
+        
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-3px) rotate(2deg); }
+        }
+        
+        /* إضافة شرارة عند النقر (رنين بصري) */
+        .social-nexus:active i {
+            animation: iconClick 0.2s cubic-bezier(0.34, 1.2, 0.64, 1);
+        }
+        
+        @keyframes iconClick {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); filter: brightness(1.5); }
+            100% { transform: scale(1); }
+        }
+        
+        /* أناقة إضافية: الأدوات التحتية */
+        .footer-glow {
+            text-shadow: 0 0 5px rgba(0,255,255,0.5);
+        }
+    </style>
+</head>
+<body>
+    <div id="root" class="container mx-auto p-4 md:p-6 min-h-screen"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+        const { BlobReader, ZipReader, BlobWriter } = zip;
+        let SevenZipModule = null;
+
+        // ========== المحرك الموازي فائق السرعة ==========
+        const CONCURRENCY = Math.min(navigator.hardwareConcurrency || 4, 8);
+        
+        const testZipPassword = async (buffer, password) => {
+            try {
+                const blob = new Blob([buffer]);
+                const reader = new ZipReader(new BlobReader(blob), { password: password });
+                const entries = await reader.getEntries();
+                if (!entries.length) return false;
+                let testEntry = entries.find(e => !e.directory) || entries[0];
+                if (!testEntry) return false;
+                await testEntry.getData(new BlobWriter());
+                await reader.close();
+                return true;
+            } catch {
+                return false;
+            }
+        };
+        
+        const testSevenPassword = async (sevenInstance, buffer, password) => {
+            try {
+                const inputArray = new Uint8Array(buffer);
+                const list = await sevenInstance.list({ input: inputArray, password: password });
+                return list && list.files && list.files.length > 0;
+            } catch {
+                return false;
+            }
+        };
+        
+        const parallelAttack = async (buffer, passwords, archiveExt, sevenInstance, onProgress, onTested, signal) => {
+            const total = passwords.length;
+            let testedCount = 0;
+            let found = null;
+            let stopped = false;
+            
+            for (let i = 0; i < total; i += CONCURRENCY) {
+                if (stopped || signal?.aborted) break;
+                const batch = passwords.slice(i, i + CONCURRENCY);
+                const batchPromises = batch.map(async (pwd, idx) => {
+                    if (stopped || signal?.aborted) return null;
+                    onTested(pwd);
+                    let success = false;
+                    if (archiveExt === 'zip') {
+                        success = await testZipPassword(buffer, pwd);
+                    } else if (sevenInstance) {
+                        success = await testSevenPassword(sevenInstance, buffer, pwd);
+                    }
+                    testedCount++;
+                    onProgress((testedCount / total) * 100);
+                    if (success) {
+                        found = pwd;
+                        stopped = true;
+                        return pwd;
+                    }
+                    return null;
+                });
+                const results = await Promise.all(batchPromises);
+                if (found) break;
+            }
+            return found;
+        };
+        
+        const App = () => {
+            const [archiveFile, setArchiveFile] = useState(null);
+            const [archiveName, setArchiveName] = useState("");
+            const [archiveExt, setArchiveExt] = useState("");
+            const [passwordList, setPasswordList] = useState([]);
+            const [manualPassword, setManualPassword] = useState("");
+            const [attackMode, setAttackMode] = useState("dictionary");
+            const [isCracking, setIsCracking] = useState(false);
+            const [currentTestBatch, setCurrentTestBatch] = useState([]);
+            const [logs, setLogs] = useState([]);
+            const [foundPassword, setFoundPassword] = useState("");
+            const [extractedFiles, setExtractedFiles] = useState([]);
+            const [progress, setProgress] = useState(0);
+            const [fileSizeError, setFileSizeError] = useState("");
+            const abortRef = useRef(null);
+            const fileBufferRef = useRef(null);
+            const sevenZipRef = useRef(null);
+            
+            useEffect(() => {
+                const load7zip = async () => {
+                    try {
+                        const module = await import('7zip-wasm');
+                        SevenZipModule = module.default || module;
+                        if (SevenZipModule) {
+                            const seven = await SevenZipModule();
+                            sevenZipRef.current = seven;
+                            addLog(`✅ محرك 7zip-wasm جاهز - ${CONCURRENCY} خيط متوازي`, false, true);
+                        }
+                    } catch (err) {
+                        addLog(`⚠️ 7zip غير متاح (دعم ZIP فقط)`, true);
+                    }
+                };
+                load7zip();
+            }, []);
+            
+            const addLog = (msg, isError = false, isSuccess = false) => {
+                setLogs(prev => [...prev, { text: msg, time: new Date().toLocaleTimeString(), error: isError, success: isSuccess }]);
+            };
+            
+            const MAX_SIZE = 500 * 1024 * 1024;
+            const handleArchiveUpload = async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                if (file.size > MAX_SIZE) {
+                    setFileSizeError(`❌ حجم الملف ${(file.size/(1024*1024)).toFixed(2)} MB يتجاوز 500 MB`);
+                    setArchiveFile(null);
+                    return;
+                }
+                setFileSizeError("");
+                const ext = file.name.split('.').pop().toLowerCase();
+                const supported = ['zip', '7z', 'rar', 'tar', 'gz', 'bz2', 'xz', 'tgz', 'tbz2', 'txz'];
+                if (!supported.includes(ext)) {
+                    addLog(`⚠️ صيغة ${ext} غير مدعومة`, true);
+                    return;
+                }
+                setArchiveFile(file);
+                setArchiveName(file.name);
+                setArchiveExt(ext);
+                setFoundPassword("");
+                setExtractedFiles([]);
+                setLogs([]);
+                const buffer = await file.arrayBuffer();
+                fileBufferRef.current = buffer;
+                addLog(`📦 تم رفع ${file.name} (${(file.size/1024).toFixed(2)} KB) - جاهز بهجوم ${CONCURRENCY}x موازي`);
+            };
+            
+            const handleDictUpload = async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const text = await file.text();
+                const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+                setPasswordList(lines);
+                addLog(`📖 تم تحميل ${lines.length} كلمة من القاموس`);
+            };
+            
+            const extractFull = async (password) => {
+                const buffer = fileBufferRef.current;
+                const ext = archiveExt;
+                const results = [];
+                try {
+                    if (ext === 'zip') {
+                        const reader = new ZipReader(new BlobReader(new Blob([buffer])), { password });
+                        const entries = await reader.getEntries();
+                        for (const entry of entries) {
+                            if (!entry.directory) {
+                                const blob = await entry.getData(new BlobWriter());
+                                results.push({ name: entry.filename, blob, size: blob.size });
+                            }
+                        }
+                        await reader.close();
+                    } else if (sevenZipRef.current) {
+                        const seven = sevenZipRef.current;
+                        const inputArray = new Uint8Array(buffer);
+                        const extractResult = await seven.extract({ input: inputArray, password });
+                        if (extractResult?.files) {
+                            for (const file of extractResult.files) {
+                                const blob = new Blob([file.data]);
+                                results.push({ name: file.name, blob, size: blob.size });
+                            }
+                        }
+                    }
+                } catch (err) {
+                    addLog(`خطأ أثناء الاستخراج: ${err.message}`, true);
+                }
+                return results;
+            };
+            
+            const startAttack = async () => {
+                if (!fileBufferRef.current) { addLog("❗ اختر ملف مضغوط أولاً", true); return; }
+                if (attackMode === "dictionary" && passwordList.length === 0) { addLog("❗ حمّل ملف txt يحتوي على كلمات المرور", true); return; }
+                if (attackMode === "manual" && !manualPassword.trim()) { addLog("❗ أدخل كلمة مرور للاختبار اليدوي", true); return; }
+                if (archiveExt !== 'zip' && !sevenZipRef.current) { addLog(`⚠️ ملفات ${archiveExt} تحتاج اتصال إنترنت لتحميل 7zip`, true); return; }
+                
+                if (abortRef.current) abortRef.current.abort();
+                abortRef.current = new AbortController();
+                const signal = abortRef.current.signal;
+                
+                setIsCracking(true);
+                setFoundPassword("");
+                setExtractedFiles([]);
+                setProgress(0);
+                setCurrentTestBatch([]);
+                
+                let passwords = attackMode === "dictionary" ? [...passwordList] : [manualPassword];
+                addLog(`🚀 بدء هجوم ${attackMode === "dictionary" ? `قاموس (${passwords.length} كلمة)` : "يدوي"} - ${CONCURRENCY} اختبار متوازي في آن واحد`);
+                
+                let currentBatchDisplay = [];
+                const updateTested = (pwd) => {
+                    currentBatchDisplay = [pwd, ...currentBatchDisplay].slice(0, CONCURRENCY);
+                    setCurrentTestBatch([...currentBatchDisplay]);
+                };
+                
+                const found = await parallelAttack(
+                    fileBufferRef.current,
+                    passwords,
+                    archiveExt,
+                    sevenZipRef.current,
+                    (percent) => setProgress(percent),
+                    updateTested,
+                    signal
+                );
+                
+                if (found && !signal.aborted) {
+                    setFoundPassword(found);
+                    addLog(`🎉 النجاح! كلمة المرور: ${found}`, false, true);
+                    addLog(`📂 جاري الاستخراج...`);
+                    const files = await extractFull(found);
+                    setExtractedFiles(files);
+                    addLog(`✅ تم استخراج ${files.length} ملف بنجاح`);
+                } else if (!found && !signal.aborted) {
+                    addLog(`💔 لم يتم العثور على كلمة مرور ضمن القائمة`, true);
+                }
+                setIsCracking(false);
+                setCurrentTestBatch([]);
+                abortRef.current = null;
+            };
+            
+            const stopAttack = () => {
+                if (abortRef.current) abortRef.current.abort();
+                addLog("⏸️ تم إيقاف الهجوم فوراً");
+            };
+            
+            const downloadFile = (blob, name) => {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = name;
+                a.click();
+                URL.revokeObjectURL(url);
+            };
+            
+            const downloadAllAsZip = async () => {
+                if (extractedFiles.length === 0) return;
+                const { BlobWriter, ZipWriter } = zip;
+                const zipWriter = new ZipWriter(new BlobWriter("application/zip"));
+                for (const file of extractedFiles) {
+                    await zipWriter.add(file.name, new BlobReader(file.blob));
+                }
+                const blob = await zipWriter.close();
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `Unlocked_${archiveName}_files.zip`;
+                a.click();
+                URL.revokeObjectURL(url);
+                addLog(`📥 تم تجميع الملفات المستخرجة للتحميل`);
+            };
+            
+            const addCommonPasswords = () => {
+                const common = ["123456", "password", "12345678", "qwerty", "abc123", "admin", "welcome", "letmein", "passw0rd", "iloveyou", "admin123", "root", "toor", "12345", "000000", "111111", "shadow", "secret", "!@#$%^&*", "123123", "football", "monkey", "dragon", "master", "hello", "freedom", "whatever", "123456789", "987654321", "qazwsx", "zaq12wsx", "1qaz2wsx", "pass@123"];
+                const newList = [...passwordList];
+                let added = 0;
+                for (const p of common) {
+                    if (!newList.includes(p)) { newList.push(p); added++; }
+                }
+                setPasswordList(newList);
+                addLog(`➕ أضيف ${added} كلمة شائعة للقاموس`);
+            };
+            
+            return (
+                <div className="space-y-6">
+                    <header className="glass-card p-5 rounded-3xl flex flex-wrap justify-between items-center gap-3">
+                        <div className="flex items-center gap-4">
+                            <i className="fas fa-tachometer-alt text-5xl text-pink-400 animate-pulse"></i>
+                            <h1 className="text-5xl md:text-6xl font-black bg-gradient-to-r from-pink-400 via-purple-500 to-cyan-400 bg-clip-text text-transparent blink-text">TrueCrack 2026<br/><span className="text-sm text-white/60"></span></h1>
+                        </div>
+                    </header>
+                    
+                    <div className="glass-card p-4 rounded-2xl text-center text-white/80 border-r-8 border-pink-500">
+                        <i className="fas fa-bolt"></i> <strong>هجوم موازي فوري</strong> – يتم اختبار {CONCURRENCY} كلمات مرور في نفس اللحظة. أسرع مما تتخيل!
+                    </div>
+                    
+                    {fileSizeError && <div className="bg-red-800/70 p-3 rounded-2xl text-white">{fileSizeError}</div>}
+                    
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
+                        <div className="space-y-5">
+                            <div className="glass-card p-6">
+                                <h2 className="text-white text-2xl"><i className="fas fa-file-archive"></i> 1. اختر الملف المضغوط</h2>
+                                <input type="file" onChange={handleArchiveUpload} className="text-white file:bg-pink-800 file:border-0 file:rounded-full file:px-4 file:py-2" accept=".zip,.7z,.rar,.tar,.gz,.bz2,.xz" />
+                                {archiveName && <p className="text-green-300 mt-2">{archiveName} [{archiveExt.toUpperCase()}]</p>}
+                                <p className="text-white/40 text-xs">الحد الأقصى 500 ميجابايت</p>
+                            </div>
+                            
+                            <div className="glass-card p-6">
+                                <h2 className="text-white text-2xl"><i className="fas fa-dice-d6"></i> 2. مصدر الكلمات</h2>
+                                <div className="flex gap-4 mb-4">
+                                    <button onClick={()=>setAttackMode("dictionary")} className={`px-5 py-2 rounded-full ${attackMode==="dictionary" ? "bg-pink-700" : "bg-white/20"}`}>📖 قاموس (ملف txt)</button>
+                                    <button onClick={()=>setAttackMode("manual")} className={`px-5 py-2 rounded-full ${attackMode==="manual" ? "bg-pink-700" : "bg-white/20"}`}>🎯 يدوي</button>
+                                </div>
+                                {attackMode === "dictionary" && (
+                                    <>
+                                        <input type="file" accept=".txt" onChange={handleDictUpload} className="text-white file:bg-purple-800 file:border-0 file:rounded-full" />
+                                        <button onClick={addCommonPasswords} className="bg-orange-600 text-sm px-3 py-1 rounded-full mt-2">➕ إضافة كلمات شائعة</button>
+                                        {passwordList.length > 0 && <span className="text-emerald-300 block mt-2">{passwordList.length} كلمة جاهزة</span>}
+                                    </>
+                                )}
+                                {attackMode === "manual" && (
+                                    <input type="text" value={manualPassword} onChange={e=>setManualPassword(e.target.value)} placeholder="أدخل كلمة المرور" className="w-full bg-black/60 border border-white/20 rounded-full p-2 text-white" />
+                                )}
+                            </div>
+                            
+                            <div className="glass-card p-6">
+                                <div className="flex gap-4">
+                                    <button onClick={startAttack} disabled={isCracking} className="btn-crack text-white px-6 py-3 rounded-full flex-1 text-xl font-bold disabled:opacity-50">
+                                        {isCracking ? <><i className="fas fa-spinner fa-pulse"></i> يخترق بسرعة الضوء...</> : <><i className="fas fa-bolt"></i> ابدأ الهجوم الخارق</>}
+                                    </button>
+                                    {isCracking && <button onClick={stopAttack} className="bg-red-700 px-5 rounded-full">إيقاف</button>}
+                                </div>
+                                {isCracking && (
+                                    <div className="mt-5">
+                                        <div className="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
+                                            <div className="h-full progress-bar-custom rounded-full" style={{ width: `${progress}%` }}></div>
+                                        </div>
+                                        <p className="text-white/70 text-sm mt-2">⚡ يختبر الآن بالتوازي: </p>
+                                        <div className="flex flex-wrap gap-2 mt-1">
+                                            {currentTestBatch.map((pwd, idx) => <span key={idx} className="bg-black/50 text-cyan-300 text-xs px-2 py-1 rounded-full">{pwd.substring(0, 20)}</span>)}
+                                        </div>
+                                        <p className="text-white/50 text-xs mt-2">{Math.round(progress)}% مكتمل</p>
+                                    </div>
+                                )}
+                                {foundPassword && (
+                                    <div className="mt-5 bg-green-900/60 rounded-2xl p-3 text-center animate__animated animate__tada">
+                                        <i className="fas fa-key text-4xl text-yellow-300"></i>
+                                        <p className="text-green-300 font-bold text-xl">🔓 كلمة المرور: <span className="bg-black/50 px-2 py-1 rounded-full">{foundPassword}</span></p>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                        
+                        <div className="space-y-5">
+                            <div className="glass-card p-5 h-[400px] overflow-y-auto">
+                                <h3 className="text-white text-xl"><i className="fas fa-terminal"></i> سجل الهجوم</h3>
+                                <div className="mt-3 space-y-1 font-mono text-xs">
+                                    {logs.map((log, idx) => (
+                                        <div key={idx} className={`border-b border-white/10 py-1 ${log.error ? 'text-red-400' : log.success ? 'text-green-400 font-bold' : 'text-cyan-300'}`}>
+                                            [{log.time}] {log.text}
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                            
+                            {extractedFiles.length > 0 && (
+                                <div className="glass-card p-5">
+                                    <div className="flex justify-between items-center">
+                                        <span className="text-white text-xl"><i className="fas fa-folder-open"></i> المستخرجات ({extractedFiles.length})</span>
+                                        <button onClick={downloadAllAsZip} className="bg-amber-600 px-4 py-1 rounded-full text-sm">📦 تحميل الكل ZIP</button>
+                                    </div>
+                                    <div className="max-h-56 overflow-y-auto mt-3 space-y-2">
+                                        {extractedFiles.map((file, i) => (
+                                            <div key={i} className="bg-black/40 rounded-xl p-2 flex justify-between items-center">
+                                                <span className="text-white truncate w-3/4 text-sm">{file.name}</span>
+                                                <button onClick={()=>downloadFile(file.blob, file.name)} className="bg-blue-600 px-3 py-1 rounded-full text-xs">تحميل</button>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                    
+                    <footer className="glass-card p-3 text-center text-white/40 text-xs flex flex-wrap justify-center gap-5">
+                        <span><i className="fas fa-microchip"></i> {CONCURRENCY}</span>
+                        <span><i className="fas fa-rocket"></i></span>
+                        <span><i className="fas fa-shield-alt"></i></span>
+                    </footer>
+
+                    {/* ========== أزرار التواصل الاجتماعي الأسطورية ========== */}
+                    <div className="marvel-social-container">
+                        <a href="https://www.instagram.com/09910v" target="_blank" rel="noopener noreferrer" 
+                           className="social-nexus btn-instagram">
+                            <i className="fab fa-instagram"></i>
+                            <span>إنستغرام</span>
+                        </a>
+                        <a href="https://wa.me/9647708279934?text=أهلاً%20بدوري" target="_blank" rel="noopener noreferrer" 
+                           className="social-nexus btn-whatsapp">
+                            <i className="fab fa-whatsapp"></i>
+                            <span>واتساب</span>
+                        </a>
+                        <a href="https://www.tiktok.com/@mlld_426" target="_blank" rel="noopener noreferrer" 
+                           className="social-nexus btn-tiktok">
+                            <i className="fab fa-tiktok"></i>
+                            <span>تيك توك</span>
+                        </a>
+                        <a href="https://t.me/bbbc66" target="_blank" rel="noopener noreferrer" 
+                           className="social-nexus btn-telegram">
+                            <i className="fab fa-telegram"></i>
+                            <span>تيليغرام</span>
+                        </a>
+                    </div>
+                    <p className="text-center text-white/40 text-xs pb-4 footer-glow"></p>
+                </div>
+            );
+        };
+        
+        ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    </script>
+</body>
+</html>
